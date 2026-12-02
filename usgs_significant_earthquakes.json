@@ -9968,20 +9968,6 @@
     "earthquake_type": "earthquake"
   },
   {
-    "latitude": 61.319,
-    "longitude": -149.9334,
-    "name": "5 km SSE of Point MacKenzie, Alaska",
-    "description": "Magnitude 5.3 earthquake - 5 km SSE of Point MacKenzie, Alaska. Depth: 46km.",
-    "category": "significant_earthquakes",
-    "date": "2021-02-27",
-    "time_utc": "2021-02-27T18:59:25.296Z",
-    "country": null,
-    "magnitude": 5.3,
-    "depth_km": 46.0,
-    "place": "5 km SSE of Point MacKenzie, Alaska",
-    "earthquake_type": "earthquake"
-  },
-  {
     "latitude": 43.6654,
     "longitude": -128.1423,
     "name": "off the coast of Oregon",

@@ -20,15 +20,23 @@ size_categories:
 
 # USGS M4.5+ North American Earthquakes (2000-2025)
 
-3,742 significant earthquakes (magnitude 4.5+) across North America
+3,741 unique USGS seismic event records (magnitude 4.5+) within North American geographic bounds from 2000-2025.
 
-USGS Earthquake Hazards Program data filtered to magnitude 4.5+ events in North America from 2000-2025. Removes minor tremors to highlight earthquakes of scientific and public interest.
+USGS Earthquake Hazards Program data with a magnitude cutoff of 4.5. The snapshot contains 3,738 earthquakes, two explosions, and one landslide.
 
 ## Dataset Structure
 
-See `demo_notebook.ipynb` for data exploration examples.
+See `demo_notebook.ipynb` for data exploration examples. It requires a Jupyter-compatible environment with Python 3, pandas, NumPy, and Matplotlib with the `seaborn-v0_8-whitegrid` style. Run its cells in order from the repository directory. Dependency versions are not pinned; the analysis includes all three event types.
+
+## Provenance & Limits
+
+The documented selection is magnitude 4.5 or greater, dates in 2000-2025, latitude 20 to 70 degrees north, and longitude -170 to -65 degrees. The tracked files and Git history contain no original extraction query or retrieval date. The initial commit is dated February 14, 2026, which does not establish when the data was retrieved. Events range from January 1, 2000, to December 21, 2025; complete coverage through the end of 2025 is not established.
+
+The earlier 92.5% filtering claim has no recorded source count or calculation and cannot be verified. "Significant" refers to this dataset's magnitude cutoff; no USGS significance selection is documented. USGS event IDs are absent from both the snapshot and available history, so they cannot be restored reliably offline. A future source export should retain them for traceability. See the repository README for record fields and date corrections.
 
 ## Usage
+
+The hosted example requires the `datasets` package. The local example uses only Python's standard library; run it from the repository directory.
 
 ```python
 from datasets import load_dataset
@@ -36,9 +44,13 @@ from datasets import load_dataset
 # Load the dataset
 dataset = load_dataset("lukeslp/usgs-significant-earthquakes")
 
-# Or load from local files
+```
+
+Or load the local file:
+
+```python
 import json
-with open('data.json') as f:
+with open('usgs_significant_earthquakes.json') as f:
     data = json.load(f)
 ```
 
@@ -56,15 +68,8 @@ with open('data.json') as f:
 
 ## Distribution
 
-- **GitHub**: [lukeslp/usgs-significant-earthquakes](https://github.com/lukeslp/usgs-significant-earthquakes)
-
-## Author
-
-**Luke Steuber**
-- Website: [lukesteuber.com](https://lukesteuber.com)
-- Bluesky: [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
-- Email: luke@lukesteuber.com
+- **GitHub**: [data-poems/usgs-significant-earthquakes](https://github.com/data-poems/usgs-significant-earthquakes)
 
 ## License
 
-CC0-1.0
+CC0-1.0; see [LICENSE.md](LICENSE.md). Source: [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/earthquakes/).
